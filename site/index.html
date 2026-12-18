@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ruisjz · Instagram, GitHub, Steam e mais</title>
-  <meta name="description" content="Os perfis de ruisjz num só sítio: Instagram, Facebook, GitHub, Steam e email.">
-  <meta name="author" content="ruisjz">
+  <title>Rui Ávila (ruisjz) · Instagram, GitHub, Steam e mais</title>
+  <meta name="description" content="Os perfis de Rui Ávila (ruisjz) num só sítio: Instagram, Facebook, GitHub, Steam e email.">
+  <meta name="author" content="Rui Ávila">
   <link rel="canonical" href="https://links.ruisjz.pt/">
   <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
@@ -13,27 +13,27 @@
   <!-- Pré-visualização ao partilhar o link (Instagram, WhatsApp, Discord…) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://links.ruisjz.pt/">
-  <meta property="og:title" content="ruisjz · links">
+  <meta property="og:title" content="Rui Ávila · links">
   <meta property="og:description" content="Todos os meus perfis num só sítio.">
   <meta property="og:image" content="https://links.ruisjz.pt/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ruisjz · links.ruisjz.pt, com os ícones do Instagram, Facebook, GitHub, Steam e email">
+  <meta property="og:image:alt" content="Rui Ávila (@ruisjz) · links.ruisjz.pt, com os ícones do Instagram, Facebook, GitHub, Steam e email">
   <meta property="og:locale" content="pt_PT">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Dados para o Google: diz que esta página é o perfil de ruisjz e quais são os seus outros perfis -->
+  <!-- Dados para o Google: diz que esta página é o perfil de Rui Ávila (ruisjz) e quais são os seus outros perfis -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://links.ruisjz.pt/",
-    "name": "ruisjz · links",
+    "name": "Rui Ávila · links",
     "inLanguage": "pt-PT",
     "mainEntity": {
       "@type": "Person",
-      "name": "ruisjz",
+      "name": "Rui Ávila",
       "alternateName": "ruisjz",
       "url": "https://links.ruisjz.pt/",
       "image": "https://links.ruisjz.pt/foto.jpg",
@@ -135,6 +135,7 @@
     @keyframes aparece { from { opacity: 0; transform: scale(.85); } }
     .avatar     { animation: aparece .7s cubic-bezier(.2,.8,.2,1) backwards, gira 5s linear infinite; }
     h1          { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .12s backwards; }
+    .handle     { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .16s backwards; }
     .bio        { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .2s backwards; }
     nav a       { animation: sobe .6s cubic-bezier(.2,.8,.2,1) backwards; }
     nav a:nth-child(1) { animation-delay: .3s; }
@@ -167,7 +168,9 @@
     /* a foto fica por cima do "R"; se foto.jpg não existir, vê-se o "R" */
     .avatar-inner::after { content: ""; position: absolute; inset: 0; background: url("foto.jpg") center / cover no-repeat; }
 
-    h1 { margin: 20px 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+    h1 { margin: 20px 0 2px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+
+    .handle { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--accent); }
 
     .bio { margin: 0 0 36px; font-size: 15px; line-height: 1.5; color: var(--muted); text-align: center; }
 
@@ -244,7 +247,8 @@
       </div>
     </div>
 
-    <h1>ruisjz</h1>
+    <h1>Rui Ávila</h1>
+    <p class="handle">@ruisjz</p>
     <p class="bio">A carregar novos projetos…</p>
 
     <!-- Para acrescentar um perfil, copie um bloco <a>…</a> e mude o link, o nome e o ícone. -->
