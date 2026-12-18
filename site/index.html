@@ -51,11 +51,19 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonte Inter alojada no próprio site (sem pedidos ao Google Fonts) -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
+    /* Inter (SIL Open Font License, ver /fonts/OFL.txt): ficheiro variável, serve todos os pesos */
+    @font-face {
+      font-family: Inter;
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("/fonts/inter-latin.woff2") format("woff2");
+    }
+
     /* ---------- Cores (claro por defeito, escuro automático) ---------- */
     :root {
       --page:  #F7F7F8;
@@ -166,7 +174,7 @@
       position: relative;
     }
     /* a foto fica por cima do "R"; se foto.jpg não existir, vê-se o "R" */
-    .avatar-inner::after { content: ""; position: absolute; inset: 0; background: url("foto.jpg") center / cover no-repeat; }
+    .avatar-inner::after { content: ""; position: absolute; inset: 0; background: url("/foto.jpg") center / cover no-repeat; }
 
     h1 { margin: 20px 0 2px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 
