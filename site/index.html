@@ -7,6 +7,10 @@
   <meta name="description" content="Os perfis de Rui Ávila (ruisjz) num só sítio: Instagram, Facebook, GitHub, Steam e email.">
   <meta name="author" content="Rui Ávila">
   <link rel="canonical" href="https://links.ruisjz.pt/">
+  <!-- A mesma página noutros idiomas -->
+  <link rel="alternate" hreflang="pt-PT" href="https://links.ruisjz.pt/">
+  <link rel="alternate" hreflang="en" href="https://links.ruisjz.pt/en/">
+  <link rel="alternate" hreflang="x-default" href="https://links.ruisjz.pt/">
   <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
 
@@ -21,6 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Rui Ávila (@ruisjz) · links.ruisjz.pt, com os ícones do Instagram, Facebook, GitHub, Steam e email">
   <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Dados para o Google: diz que esta página é o perfil de Rui Ávila (ruisjz) e quais são os seus outros perfis -->
@@ -145,13 +150,13 @@
     h1          { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .12s backwards; }
     .handle     { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .16s backwards; }
     .bio        { animation: sobe .6s cubic-bezier(.2,.8,.2,1) .2s backwards; }
-    nav a       { animation: sobe .6s cubic-bezier(.2,.8,.2,1) backwards; }
-    nav a:nth-child(1) { animation-delay: .3s; }
-    nav a:nth-child(2) { animation-delay: .38s; }
-    nav a:nth-child(3) { animation-delay: .46s; }
-    nav a:nth-child(4) { animation-delay: .54s; }
-    nav a:nth-child(5) { animation-delay: .62s; }
-    nav a:nth-child(6) { animation-delay: .70s; }
+    .perfis a { animation: sobe .6s cubic-bezier(.2,.8,.2,1) backwards; }
+    .perfis a:nth-child(1) { animation-delay: .3s; }
+    .perfis a:nth-child(2) { animation-delay: .38s; }
+    .perfis a:nth-child(3) { animation-delay: .46s; }
+    .perfis a:nth-child(4) { animation-delay: .54s; }
+    .perfis a:nth-child(5) { animation-delay: .62s; }
+    .perfis a:nth-child(6) { animation-delay: .70s; }
     footer      { animation: sobe .6s ease .8s backwards; }
 
     /* ---------- Foto com anel a rodar ---------- */
@@ -183,8 +188,8 @@
     .bio { margin: 0 0 36px; font-size: 15px; line-height: 1.5; color: var(--muted); text-align: center; }
 
     /* ---------- Links ---------- */
-    nav { width: 100%; display: flex; flex-direction: column; gap: 12px; }
-    nav a {
+    .perfis { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .perfis a {
       position: relative;
       overflow: hidden;
       height: 60px;
@@ -198,7 +203,7 @@
       transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
     /* reflexo que atravessa o botão ao passar o rato */
-    nav a::after {
+    .perfis a::after {
       content: "";
       position: absolute; top: 0; bottom: 0; left: -60%;
       width: 40%;
@@ -206,14 +211,14 @@
       transform: skewX(-20deg);
       pointer-events: none;
     }
-    nav a:hover {
+    .perfis a:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
       box-shadow: 0 10px 28px -12px var(--accent);
     }
-    nav a:hover::after { left: 130%; transition: left .7s ease; }
-    nav a:active { transform: translateY(0) scale(.98); }
-    nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .perfis a:hover::after { left: 130%; transition: left .7s ease; }
+    .perfis a:active { transform: translateY(0) scale(.98); }
+    .perfis a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     .icon {
       width: 44px; height: 44px; flex-shrink: 0;
@@ -222,7 +227,7 @@
       color: #FFFFFF;
       transition: transform .25s cubic-bezier(.3,1.6,.5,1);
     }
-    nav a:hover .icon { transform: scale(1.1) rotate(-8deg); }
+    .perfis a:hover .icon { transform: scale(1.1) rotate(-8deg); }
     .icon svg { width: 22px; height: 22px; fill: currentColor; }
     .ig { background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%); }
     .fb { background: #0866FF; }
@@ -234,15 +239,30 @@
     .name   { font-size: 16px; font-weight: 500; }
     .desc   { font-size: 12px; color: var(--muted); }
     .arrow  { font-size: 16px; color: var(--accent); transition: transform .2s ease; }
-    nav a:hover .arrow { transform: translate(3px, -3px); }
+    .perfis a:hover .arrow { transform: translate(3px, -3px); }
 
-    footer { margin-top: auto; padding-top: 48px; font-size: 13px; color: var(--muted); }
+    footer {
+      margin-top: auto; padding-top: 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* ---------- Seletor de idioma ---------- */
+    .lang { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+    .lang a {
+      min-width: 48px; padding: 8px 14px; border-radius: 999px; text-align: center;
+      font-size: 12px; font-weight: 600; letter-spacing: .04em;
+      color: var(--muted); text-decoration: none;
+    }
+    .lang a:hover { color: var(--text); }
+    .lang a[aria-current="page"] { background: var(--accent); color: var(--page); }
+    .lang a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* Quem pediu menos movimento no telemóvel vê tudo parado */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      nav a:hover, nav a:hover .icon, nav a:hover .arrow { transform: none; }
-      nav a::after { display: none; }
+      .perfis a:hover, .perfis a:hover .icon, .perfis a:hover .arrow { transform: none; }
+      .perfis a::after { display: none; }
     }
   </style>
 </head>
@@ -260,7 +280,7 @@
     <p class="bio">A carregar novos projetos…</p>
 
     <!-- Para acrescentar um perfil, copie um bloco <a>…</a> e mude o link, o nome e o ícone. -->
-    <nav aria-label="Perfis">
+    <nav class="perfis" aria-label="Perfis">
       <a href="https://www.instagram.com/ruisjz" target="_blank" rel="noopener">
         <span class="icon ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
         <span class="label"><span class="name">Instagram</span><span class="desc">Fotos e dia a dia</span></span>
@@ -288,7 +308,13 @@
       </a>
     </nav>
 
-    <footer>links.ruisjz.pt</footer>
+    <footer>
+      <nav class="lang" aria-label="Idioma">
+        <a href="/" lang="pt-PT" hreflang="pt-PT" aria-current="page">PT</a>
+        <a href="/en/" lang="en" hreflang="en">EN</a>
+      </nav>
+      <span>links.ruisjz.pt</span>
+    </footer>
   </main>
 </body>
 </html>

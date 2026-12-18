@@ -25,7 +25,9 @@ Visitante ──▶ HAProxy (HTTPS) ──┬──▶ VPS 1 · nginx :8080
 
 | Caminho | O que é |
 |---|---|
-| `site/index.html` | A página |
+| `site/index.html` | A página (português) |
+| `site/en/index.html` | A mesma página em inglês |
+| `site/fonts/` | Fonte Inter, alojada no próprio site, e a sua licença (OFL) |
 | `site/foto.jpg` | A foto (opcional; sem ela aparece a inicial) |
 | `site/og-image.png` | Imagem que aparece ao partilhar o link (1200×630) |
 | `site/favicon.ico`, `favicon-192.png`, `apple-touch-icon.png` | Ícones (separador, Google, ecrã do telemóvel) |
@@ -67,10 +69,11 @@ Se mudar o `deploy/nginx/links.conf`, volte a correr o `install.sh` em cada VPS.
 
 ## Alterar a página
 
-Tudo está em `site/index.html`:
+A página existe em português (`site/index.html`) e em inglês (`site/en/index.html`). **Ao mudar uma, mude também a outra**: o texto é traduzido, mas o resto (links, ícones, cores) deve ser igual.
 
 - **Frase:** procure `A carregar novos projetos…`
-- **Novo perfil:** copie um bloco `<a>…</a>` dentro de `<nav>` e mude o link, o nome, a descrição e o ícone.
+- **Frase em inglês:** procure `Loading new projects…` em `site/en/index.html`
+- **Novo perfil:** copie um bloco `<a>…</a>` dentro de `<nav class="perfis">` e mude o link, o nome, a descrição e o ícone.
 - **Descrições:** a linha pequena por baixo de cada nome (`class="desc"`), por exemplo `Joga comigo`. Os logótipos oficiais estão em [Simple Icons](https://simpleicons.org).
 - **Cores:** no início do `<style>`, em `:root`. O primeiro bloco é o modo claro e o segundo o escuro.
 
@@ -104,7 +107,9 @@ Para o Google encontrar a página mais depressa e para ver por que pesquisas apa
 
 Pode testar os dados estruturados no [Teste de resultados avançados](https://search.google.com/test/rich-results).
 
-Ao acrescentar um perfil, junte-o também à lista `sameAs` no `<script type="application/ld+json">` do `index.html`.
+Ao acrescentar um perfil, junte-o também à lista `sameAs` no `<script type="application/ld+json">` das duas páginas.
+
+As duas páginas apontam uma para a outra (`hreflang`), e o `sitemap.xml` lista ambas, para o Google mostrar a versão certa a cada pessoa.
 
 ## Licença
 
