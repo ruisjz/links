@@ -27,9 +27,12 @@ Visitante ──▶ HAProxy (HTTPS) ──┬──▶ VPS 1 · nginx :8080
 |---|---|
 | `site/index.html` | A página |
 | `site/foto.jpg` | A foto (opcional; sem ela aparece a inicial) |
+| `site/og-image.png` | Imagem que aparece ao partilhar o link (1200×630) |
 | `deploy/install.sh` | Instala tudo numa VPS Alpine Linux |
 | `deploy/nginx/links.conf` | Configuração do nginx |
 | `docs/haproxy-exemplo.cfg` | Exemplo de *backend* para o HAProxy |
+| `docs/og-image.html` | Modelo da imagem de partilha |
+| `docs/og-image.js` | Gera `site/og-image.png` a partir do modelo |
 
 ## Instalar numa VPS
 
@@ -68,6 +71,19 @@ Tudo está em `site/index.html`:
 - **Novo perfil:** copie um bloco `<a>…</a>` dentro de `<nav>` e mude o link, o nome, a descrição e o ícone.
 - **Descrições:** a linha pequena por baixo de cada nome (`class="desc"`), por exemplo `Joga comigo`. Os logótipos oficiais estão em [Simple Icons](https://simpleicons.org).
 - **Cores:** no início do `<style>`, em `:root`. O primeiro bloco é o modo claro e o segundo o escuro.
+
+## Imagem de partilha
+
+Quando alguém partilha o link no WhatsApp, Discord, Instagram, etc., aparece um cartão com a imagem `site/og-image.png`.
+
+Para a mudar (por exemplo, depois de pôr a `foto.jpg` ou de trocar a frase), edite `docs/og-image.html` e volte a gerar a imagem:
+
+```sh
+npm i -D playwright && npx playwright install chromium
+node docs/og-image.js
+```
+
+As redes sociais guardam a pré-visualização em cache durante algum tempo. Para ver a versão nova logo, use o [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/), que também atualiza o WhatsApp e o Instagram.
 
 ## Licença
 
