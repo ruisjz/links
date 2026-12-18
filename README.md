@@ -28,6 +28,8 @@ Visitante ──▶ HAProxy (HTTPS) ──┬──▶ VPS 1 · nginx :8080
 | `site/index.html` | A página |
 | `site/foto.jpg` | A foto (opcional; sem ela aparece a inicial) |
 | `site/og-image.png` | Imagem que aparece ao partilhar o link (1200×630) |
+| `site/favicon.ico`, `favicon-192.png`, `apple-touch-icon.png` | Ícones (separador, Google, ecrã do telemóvel) |
+| `site/robots.txt`, `site/sitemap.xml` | Indicações para os motores de busca |
 | `deploy/install.sh` | Instala tudo numa VPS Alpine Linux |
 | `deploy/nginx/links.conf` | Configuração do nginx |
 | `docs/haproxy-exemplo.cfg` | Exemplo de *backend* para o HAProxy |
@@ -84,6 +86,25 @@ node docs/og-image.js
 ```
 
 As redes sociais guardam a pré-visualização em cache durante algum tempo. Para ver a versão nova logo, use o [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/), que também atualiza o WhatsApp e o Instagram.
+
+## Google
+
+A página está preparada para aparecer bem nas pesquisas:
+
+- **Dados estruturados** (`ProfilePage` em JSON-LD) dizem ao Google que a página é o perfil de ruisjz e quais são os outros perfis (`sameAs`).
+- **Título e descrição** com os nomes das redes, um endereço canónico, `robots.txt` e `sitemap.xml`.
+- **Ícone** a partir do avatar, que aparece ao lado do resultado.
+
+Para o Google encontrar a página mais depressa e para ver por que pesquisas aparece:
+
+1. Entre no [Google Search Console](https://search.google.com/search-console) e adicione a propriedade **`https://links.ruisjz.pt`** (tipo "Prefixo do URL").
+2. Confirme que o site é seu. O mais simples é o **registo DNS TXT** no painel do domínio.
+3. Em **Sitemaps**, submeta `sitemap.xml`.
+4. Em **Inspeção de URL**, peça a indexação de `https://links.ruisjz.pt/`.
+
+Pode testar os dados estruturados no [Teste de resultados avançados](https://search.google.com/test/rich-results).
+
+Ao acrescentar um perfil, junte-o também à lista `sameAs` no `<script type="application/ld+json">` do `index.html`.
 
 ## Licença
 
