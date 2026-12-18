@@ -65,7 +65,8 @@ Se mudar o `deploy/nginx/links.conf`, volte a correr o `install.sh` em cada VPS.
 Tudo está em `site/index.html`:
 
 - **Frase:** procure `A carregar novos projetos…`
-- **Novo perfil:** copie um bloco `<a>…</a>` dentro de `<nav>` e mude o link, o nome e o ícone. Os logótipos oficiais estão em [Simple Icons](https://simpleicons.org).
+- **Novo perfil:** copie um bloco `<a>…</a>` dentro de `<nav>` e mude o link, o nome, a descrição e o ícone.
+- **Descrições:** a linha pequena por baixo de cada nome (`class="desc"`), por exemplo `Joga comigo`. Os logótipos oficiais estão em [Simple Icons](https://simpleicons.org).
 - **Cores:** no início do `<style>`, em `:root`. O primeiro bloco é o modo claro e o segundo o escuro.
 
 ## Licença
